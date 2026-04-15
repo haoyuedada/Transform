@@ -1,0 +1,58 @@
+{
+  "name": "@react-native-ohos/react-native-smart-refresh",
+  "version": "0.0.1",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "lint": "eslint .",
+    "start": "hdc rport tcp:8081 tcp:8081 &&react-native start",
+    "test": "jest",
+    "dev": "npm run codegen&&react-native bundle-harmony --dev --minify=false",
+    "codegen": "react-native codegen-harmony --cpp-output-path ./harmony/entry/src/main/cpp/generated --rnoh-module-path ./harmony/entry/oh_modules/@rnoh/react-native-openharmony --no-safety-check"
+  },
+  "harmony": {
+    "alias": "react-native-smart-refresh",
+    "codegenConfig": [
+      {
+        "version": 2,
+        "specPaths": [
+          "./src/RNSmartRefresh"
+        ]
+      }
+    ]
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "dependencies": {
+    "@react-native-ohos/lottie-react-native": "^7.2.3-rc.1",
+    "@react-native-ohos/react-native-modal": "^14.0.1-rc.3",
+    "@react-native-ohos/react-native-smartrefreshlayout": "^0.6.8-rc.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "15.0.1",
+    "@react-native-community/cli-platform-android": "15.0.1",
+    "@react-native-community/cli-platform-ios": "15.0.1",
+    "@react-native/babel-preset": "0.77.1",
+    "@react-native/eslint-config": "0.77.1",
+    "@react-native/metro-config": "0.77.1",
+    "@react-native/typescript-config": "0.77.1",
+    "@types/jest": "^29.5.13",
+    "@types/react": "^18.3.27",
+    "@types/react-test-renderer": "^18.0.0",
+    "eslint": "^8.19.0",
+    "jest": "^29.6.3",
+    "prettier": "2.8.8",
+    "react-test-renderer": "18.3.1",
+    "typescript": "5.0.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
